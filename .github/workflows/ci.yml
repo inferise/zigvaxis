@@ -1,0 +1,16 @@
+name: Zig CI
+
+on:
+  pull_request:
+    branches: [ main, "1.x" ]
+  push:
+    branches: [ main, "1.x" ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    uses: inferise/.github/.github/workflows/zig-test.yml@main
